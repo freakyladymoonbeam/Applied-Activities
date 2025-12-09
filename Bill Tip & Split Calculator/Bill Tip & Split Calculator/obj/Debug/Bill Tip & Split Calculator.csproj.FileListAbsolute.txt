@@ -1,0 +1,8 @@
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\bin\Debug\Bill Tip & Split Calculator.exe.config
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\bin\Debug\Bill Tip & Split Calculator.exe
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\bin\Debug\Bill Tip & Split Calculator.pdb
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\obj\Debug\Bill Tip & Split Calculator.csproj.AssemblyReference.cache
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\obj\Debug\Bill Tip & Split Calculator.csproj.CoreCompileInputs.cache
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\obj\Debug\Bill Tip & Split Calculator.exe
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\obj\Debug\Bill Tip & Split Calculator.pdb
+C:\Users\Jacqueline\Projects\Bill Tip & Split Calculator\Bill Tip & Split Calculator\obj\Debug\Bill Tip & Split Calculator.exe.config

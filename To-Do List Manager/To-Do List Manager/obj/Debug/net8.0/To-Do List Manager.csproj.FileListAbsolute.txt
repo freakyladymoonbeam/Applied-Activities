@@ -1,0 +1,14 @@
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\bin\Debug\net8.0\To-Do List Manager.exe
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\bin\Debug\net8.0\To-Do List Manager.deps.json
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\bin\Debug\net8.0\To-Do List Manager.runtimeconfig.json
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\bin\Debug\net8.0\To-Do List Manager.dll
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\bin\Debug\net8.0\To-Do List Manager.pdb
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.AssemblyInfoInputs.cache
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.AssemblyInfo.cs
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.csproj.CoreCompileInputs.cache
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.dll
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\refint\To-Do List Manager.dll
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.pdb
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\To-Do List Manager.genruntimeconfig.cache
+C:\Users\Jacqueline\Projects\To-Do List Manager\To-Do List Manager\obj\Debug\net8.0\ref\To-Do List Manager.dll

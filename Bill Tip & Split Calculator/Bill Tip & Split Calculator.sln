@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bill Tip & Split Calculator", "Bill Tip & Split Calculator\Bill Tip & Split Calculator.csproj", "{B204B8FB-12FC-4DF8-851C-9B0F80A015D0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B204B8FB-12FC-4DF8-851C-9B0F80A015D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B204B8FB-12FC-4DF8-851C-9B0F80A015D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B204B8FB-12FC-4DF8-851C-9B0F80A015D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B204B8FB-12FC-4DF8-851C-9B0F80A015D0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {557EF79D-FEF2-4A11-A212-8CD4E167550E}
+	EndGlobalSection
+EndGlobal
