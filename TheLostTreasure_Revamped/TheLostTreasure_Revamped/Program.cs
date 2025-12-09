@@ -6,6 +6,9 @@
 
 // Hello! This game was originally going to be very lore-heavy and have a vibe similar to Dragon Quest and a more PG-rated Baldur's Gate III, but it ended up being so ambitious that I actually gave myself writer's block. I essentially nuked the whole project and rebuilt it on the night before it was due, simply because I was so overwhelmed by my grand plans. Terrible decision, by the way, but I AM way more satisfied with this than I was with the mess I made with my original idea. My brain was seriously on fire, trying to finish it and have the story make sense. I DO want to complete my original idea, of course, but it will need a lot more time and more experience than I currently have. As such, I deeply apologize that this code is likely not as polished as it could be. I'm going to continue working on it for the showcase on December 4th. I hope you still enjoy this, though!
 
+using System.Text;
+using System.Xml.Linq;
+
 namespace TheLostTreasure
 {
     class TextAdventure
@@ -73,6 +76,7 @@ namespace TheLostTreasure
         static void Input2() => WriteColoured("2", InputColour);
         static void Input3() => WriteColoured("3", InputColour);
         static void Input4() => WriteColoured("4", InputColour);
+        static void Input5() => WriteColoured("5", InputColour);
 
         // *%* GAME ESSENTIALS *%*
         static void TitleScreen()
@@ -112,6 +116,63 @@ namespace TheLostTreasure
                 Console.WriteLine("You have chosen to end your adventure. Farewell, brave soul!");
                 Environment.Exit(0);
             }
+        }
+        static void LogStatus()
+        {
+            if (string.IsNullOrWhiteSpace(Player.playerName))
+            {
+                throw new ArgumentException("Player.playerName cannot be null or empty.");
+            }
+
+            // File name based on playerName
+            string fileName = $"{Player.playerName}.csv";
+
+            // Escape CSV fields if necessary (commas, quotes, newlines)
+            string EscapeCsv(string s)
+            {
+                if (string.IsNullOrEmpty(s))
+                    return "";
+
+                if (s.Contains(",") || s.Contains("\"") || s.Contains("\n"))
+                {
+                    return $"\"{s.Replace("\"", "\"\"")}\"";
+                }
+                return s;
+            }
+
+            // Prepare inventory items (up to 3)
+            string[] inventory = Player.playerInventory ?? new string[3];
+            // Ensure length is exactly 3
+            string[] inventoryPadded = new string[3];
+            for (int i = 0; i < 3; i++)
+            {
+                inventoryPadded[i] = i < inventory.Length ? inventory[i] ?? "" : "";
+            }
+
+            // Build CSV line with all player data
+            var csvFields = new string[]
+            {
+            EscapeCsv(Player.playerName),
+            Player.playerHealth.ToString(),
+            Player.hasKey.ToString(),
+            Player.hasTorch.ToString(),
+            Player.visitedJungle.ToString(),
+            Player.foundCave.ToString(),
+            Player.damageInCave.ToString(),
+            Player.foundVillage.ToString(),
+            Player.hasAmulet.ToString(),
+            Player.heardOfElder.ToString(),
+            Player.treasureFound.ToString(),
+            EscapeCsv(inventoryPadded[0]),
+            EscapeCsv(inventoryPadded[1]),
+            EscapeCsv(inventoryPadded[2]),
+            Player.itemCount.ToString()
+            };
+
+            string csvLine = string.Join(",", csvFields);
+
+            // Append the CSV line to the file (creates file if it doesn't exist)
+            File.AppendAllText(fileName, csvLine + Environment.NewLine, Encoding.UTF8);
         }
         static void ChooseName() // This will allow the player to enter their name.
         {
@@ -247,8 +308,9 @@ namespace TheLostTreasure
             while (true)
             {
                 Console.WriteLine("\n\nWhat would you like to do?");
-                Input1(); Console.Write(". Explore the "); LocJungle(); Console.WriteLine();
-                Input2(); Console.Write(". Search the "); LocBeach(); Console.WriteLine();
+                Input1(); Console.Write(". Save your game"); Console.WriteLine();
+                Input2(); Console.Write(". Explore the "); LocJungle(); Console.WriteLine();
+                Input3(); Console.Write(". Search the "); LocBeach(); Console.WriteLine();
 
                 Console.Write("Enter your choice: ");
                 CharaCol(); string choice = Console.ReadLine().Trim(); OGCol();
@@ -256,9 +318,14 @@ namespace TheLostTreasure
                 switch (choice)
                 {
                     case "1":
+                        LogStatus();
+                        Console.Write("\nYour game has been saved.");
+                        KeyOrQuit();
+                        break;
+                    case "2":
                         Scene2_Jungle();
                         return;
-                    case "2":
+                    case "3":
                         Scene2_BeachSearch();
                         return;
                     default:
@@ -279,12 +346,13 @@ namespace TheLostTreasure
             while (true)
             {
                 Console.WriteLine("\n\nWhat do you do?");
-                Input1(); Console.WriteLine(". Investigate the glow");
-                Input2(); Console.Write(". Explore the "); LocJungle(); Console.WriteLine();
-                Input3(); Console.Write(". Turn back to the "); LocBeach();
+                Input1(); Console.Write(". Save your game"); Console.WriteLine();
+                Input2(); Console.Write(". Investigate the glow"); Console.WriteLine();
+                Input3(); Console.Write(". Explore the "); LocJungle(); Console.WriteLine();
+                Input4(); Console.Write(". Turn back to the "); LocBeach();
                 if (Player.foundCave)
                 {
-                    Console.WriteLine(); Input4(); Console.Write(". Explore the "); LocCave();
+                    Console.WriteLine(); Input5(); Console.Write(". Explore the "); LocCave();
                 }
 
                 Console.Write("\nEnter your choice: ");
@@ -293,6 +361,11 @@ namespace TheLostTreasure
                 switch (choice)
                 {
                     case "1":
+                        LogStatus();
+                        Console.Write("\nYour game has been saved.");
+                        KeyOrQuit();
+                        break;
+                    case "2":
                         Console.Write("\nAs you approach the glow, you find several "); ItemTorches(); Console.Write(" set in sconces hanging from the trees.");
                         KeyOrQuit();
 
@@ -345,7 +418,7 @@ namespace TheLostTreasure
                             }
                         }
                         break;
-                    case "2":
+                    case "3":
                         if (Player.foundCave)
                         {
                             Console.Write("\nYou explore the "); LocJungle(); Console.Write(" thoroughly, but there's nothing else of note in the area.");
@@ -371,13 +444,13 @@ namespace TheLostTreasure
                             break;
                         }
 
-                    case "3":
+                    case "4":
                         Console.Write("\nYou decide to go back to the ");
                         LocBeach();
                         Console.WriteLine(".");
                         Scene1_Beach();
                         return;
-                    case "4":
+                    case "5":
                         if (!Player.foundCave)
                         {
                             Console.Write("Invalid input!");
@@ -418,10 +491,10 @@ namespace TheLostTreasure
             while (true)
             {
                 Console.WriteLine("\n\nWhat would you like to do?");
-                Input1(); Console.Write(". Explore deeper into the "); LocCave();
-                Console.WriteLine(); Input2(); Console.WriteLine(". Search for hidden passages");
-                Input3(); Console.Write(". Return to the "); LocJungle();
-                Console.WriteLine();
+                Input1(); Console.Write(". Save your game"); Console.WriteLine();
+                Input2(); Console.Write(". Explore deeper into the "); LocCave(); Console.WriteLine();
+                Input3(); Console.Write(". Search for hidden passages"); Console.WriteLine();
+                Input4(); Console.Write(". Return to the "); LocJungle(); Console.WriteLine();
 
                 Console.Write("Enter your choice: ");
                 CharaCol(); string choice = Console.ReadLine().Trim(); OGCol();
@@ -430,6 +503,11 @@ namespace TheLostTreasure
                 switch (choice)
                 {
                     case "1":
+                        LogStatus();
+                        Console.Write("\nYour game has been saved.");
+                        KeyOrQuit();
+                        break;
+                    case "2":
                         Console.Write("\nYou venture deeper and find ancient markings on the walls.");
                         KeyOrQuit();
 
@@ -464,7 +542,7 @@ namespace TheLostTreasure
                         }
                         break;
 
-                    case "2":
+                    case "3":
                         Console.Write("\nYou search carefully and discover a mysterious door embedded in the wall.");
                         KeyOrQuit();
 
@@ -507,7 +585,7 @@ namespace TheLostTreasure
                         }
                         break;
 
-                    case "3":
+                    case "4":
                         Console.Write("\nYou decide to return to the "); LocJungle(); Console.Write(".");
                         KeyOrQuit();
                         Scene2_Jungle();
@@ -534,30 +612,35 @@ namespace TheLostTreasure
             while (true)
             {
                 Console.WriteLine("\n\nWhat would you like to do?");
-                Input1(); Console.Write(". Return to the "); LocBeach(); Console.WriteLine();
+                Input1(); Console.Write(". Save your game"); Console.WriteLine();
+                Input2(); Console.Write(". Return to the "); LocBeach(); Console.WriteLine();
                 if (!Player.foundVillage)
                 {
-                    Input2(); Console.WriteLine(". Explore further along the shore");
+                    Input3(); Console.WriteLine(". Explore further along the shore");
                 }
                 else
                 {
-                    Input2(); Console.Write(". Go to the "); LocVillage(); Console.WriteLine();
+                    Input3(); Console.Write(". Go to the "); LocVillage(); Console.WriteLine();
                 }
                 if (!Player.hasKey)
                 {
-                    Input3(); Console.WriteLine(". Dig in the sand.");
+                    Input4(); Console.WriteLine(". Dig in the sand.");
                 }
-                Console.Write("Enter your choice: ");
-                CharaCol(); string choice = Console.ReadLine().Trim(); OGCol();
+                Console.Write("Enter your choice: "); CharaCol(); string choice = Console.ReadLine().Trim(); OGCol();
 
                 switch (choice)
                 {
                     case "1":
+                        LogStatus();
+                        Console.Write("\nYour game has been saved.");
+                        KeyOrQuit();
+                        break;
+                    case "2":
                         Console.Write("\nYou return to the center of the "); LocBeach(); Console.Write(".");
                         KeyOrQuit();
                         Scene1_Beach();
                         return;
-                    case "2":
+                    case "3":
                         if (!Player.foundVillage)
                         {
                             Console.Write("\nYou explore further along the shore and discover a small "); LocVillage(); Console.Write(" nestled between the "); LocBeach(); Console.Write(" and the "); LocJungle(); Console.Write(".");
@@ -571,7 +654,7 @@ namespace TheLostTreasure
                             Scene3_Village();
                             return;
                         }
-                    case "3":
+                    case "4":
                         if (!Player.hasKey)
                         {
                             Console.Write("\nYou dig carefully and uncover an old "); ItemKey(); Console.Write(".");
@@ -606,9 +689,10 @@ namespace TheLostTreasure
             while (true)
             {
                 Console.WriteLine("\n\nWhat would you like to do?");
-                Input1(); Console.Write(". Speak with the "); NameElder(); Console.WriteLine();
-                Input2(); Console.WriteLine(". Explore the marketplace");
-                Input3(); Console.Write(". Leave the "); LocVillage(); Console.WriteLine();
+                Input1(); Console.Write(". Save your game"); Console.WriteLine();
+                Input2(); Console.Write(". Speak with the "); NameElder(); Console.WriteLine();
+                Input3(); Console.WriteLine(". Explore the marketplace");
+                Input4(); Console.Write(". Leave the "); LocVillage(); Console.WriteLine();
 
                 Console.Write("Enter your choice: ");
                 CharaCol(); string choice = Console.ReadLine().Trim(); OGCol();
@@ -616,6 +700,11 @@ namespace TheLostTreasure
                 switch (choice)
                 {
                     case "1":
+                        LogStatus();
+                        Console.Write("\nYour game has been saved.");
+                        KeyOrQuit();
+                        break;
+                    case "2":
                         Console.Write("\nThe "); NameElder(); Console.Write(" tells you about a hidden "); LocTemple(); Console.Write(" at the end of a "); LocCave(); Console.Write(" where the "); ItemLostTreasure(); Console.Write(" might be kept.");
                         KeyOrQuit();
                         Console.Write("\nHe warns that only those with the "); ItemKey(); Console.Write(" can enter.");
@@ -627,7 +716,7 @@ namespace TheLostTreasure
                             KeyOrQuit();
                         }
                         break;
-                    case "2":
+                    case "3":
                         if (Player.hasAmulet)
                         {
                             Console.Write("\nYou've already acquired the "); ItemAmulet(); Console.Write(". Nothing else catches your interest.");
@@ -643,7 +732,7 @@ namespace TheLostTreasure
                             AddItem("Amulet");
                             break;
                         }
-                    case "3":
+                    case "4":
                         Console.Write("\nYou leave the "); LocVillage(); Console.Write(" and decide to head into the "); LocJungle(); Console.Write(".");
                         KeyOrQuit();
                         Scene2_Jungle();

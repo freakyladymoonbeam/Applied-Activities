@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TheLostTreasure_Revamped")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+73915a210e55f3f41021c7bb6abb7f6cc50af848")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9628277b9c1d80e947c58dacb1694b2511e7c24e")]
 [assembly: System.Reflection.AssemblyProductAttribute("TheLostTreasure_Revamped")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TheLostTreasure_Revamped")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
