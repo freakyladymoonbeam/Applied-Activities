@@ -1,0 +1,14 @@
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\bin\Debug\net10.0\TheLostTreasure_Revamped.exe
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\bin\Debug\net10.0\TheLostTreasure_Revamped.deps.json
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\bin\Debug\net10.0\TheLostTreasure_Revamped.runtimeconfig.json
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\bin\Debug\net10.0\TheLostTreasure_Revamped.dll
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\bin\Debug\net10.0\TheLostTreasure_Revamped.pdb
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.AssemblyInfoInputs.cache
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.AssemblyInfo.cs
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.csproj.CoreCompileInputs.cache
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.dll
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\refint\TheLostTreasure_Revamped.dll
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.pdb
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\TheLostTreasure_Revamped.genruntimeconfig.cache
+C:\Users\Jacqueline\source\repos\TheLostTreasure_Revamped\TheLostTreasure_Revamped\obj\Debug\net10.0\ref\TheLostTreasure_Revamped.dll

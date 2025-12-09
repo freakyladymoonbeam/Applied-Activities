@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "TheLostTreasure_Revamped/1.0.0": {
+        "runtime": {
+          "TheLostTreasure_Revamped.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TheLostTreasure_Revamped/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
